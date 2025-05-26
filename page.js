@@ -11,11 +11,14 @@ class page {
 	}
 	edit (user, content) {
 		if (user.reputation >= this.repthresh) {
-			this.content  = content;
-			this.lastedit = {
+			this.content    = content;
+			user.reputation += 1     ;
+			this.lastedit   = {
 				time : new Date() * 1,
 				user : user
 			}
 		}
 	}
 }
+
+module.exports.page = page;
