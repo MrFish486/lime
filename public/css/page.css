@@ -23,10 +23,12 @@ ul.navbar {
 li.navbaritem {
 	float: right;
 }
-
 li.navbaritem a {
 	text-align: center;
 	padding: 5px;
 	color: #eef3eb;
 	display: block;
+}
+li.navbaritem a:hover {
+	background-color: #ff933e;
 }

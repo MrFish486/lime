@@ -7,8 +7,8 @@ const cp      = require("child_process");
 
 const custom = {};
 
-custom.page = require("./page.js").page;
-custom.user = require("./user.js").user;
+custom.page = require("./page.js");
+custom.user = require("./user.js");
 
 var app = express();
 
@@ -31,8 +31,9 @@ var save = () => {
 
 var load = () => {
 	try {
-		pages = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8")).map(e => {
-			return new custom.page(e.title, e.repthresh, e.content, e.lastedit);
+		let q = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8"))
+		pages = q.map(e => {
+			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit);
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/pages.json", error : e};
