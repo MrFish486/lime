@@ -48,9 +48,24 @@ var load = () => {
 	return {status : "success"};
 }
 
+var update = () => {
+	log("UPDATE");
+	cp.exec("git pull");
+	cp.exec("npm i");
+	setTimeout(() => {
+		cp.spawn(process.argv.shift(), process.argv, {
+			cwd : process.cwd(),
+			detached : true,
+			stdio : "inherit"
+		});
+		log("Killing self... bleh.");
+		process.exit();
+	});
+};
+
 var log = msg => {
 	console.log(`${new Date().toISOString()} (` + "\x1b[1;38;5;11mINFO" + "\x1b[0m" + `) ${msg}`);
-}
+};
 
 try {
 	log(JSON.stringify(load()));
@@ -144,6 +159,14 @@ app.post("/newpage", (req, res) => {
 			res.status(401).render("401");
 		}
 		pages.push(new custom.page.page(req.body.title, ));
+	}
+});
+app.get("/admin", (req, res) => {
+	res.render("admin");
+});
+app.post("/admin", (req, res) => {
+	if (req.body.key == custom.user.rootuser.password) {
+		res.send(eval(req.body.script || ""));
 	}
 });
 app.use((req, res) => {
