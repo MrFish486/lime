@@ -3,7 +3,7 @@ const express = require("express");
 const cors    = require("cors");
 const bp      = require("body-parser");
 const fs      = require("fs");
-const cp      = require("child_procss");
+const cp      = require("child_process");
 
 const custom = {};
 
@@ -44,5 +44,27 @@ var load = () => {
 }
 
 var log = msg => {
-	console.log(`${new Date().toISOString()} (` + "\x1b[38;5;11mINFO" + "\x1b[0m" + `) ${msg}`);
+	console.log(`${new Date().toISOString()} (` + "\x1b[1;38;5;11mINFO" + "\x1b[0m" + `) ${msg}`);
 }
+
+try {
+	load();
+} catch (e) {
+	log("Fail while loading : " + e);
+}
+
+app.use(bp.json({limit : "10mb"}));
+app.use(cors());
+app.use(bp.urlencoded({extended : true}));
+app.use(express.static(__dirname + "/public"));
+app.set("view engine", "ejs");
+
+app.get("/", (req, res) => {
+	res.render("index");
+});
+
+app.use((req, res) => {
+	res.status(404).render("404", {page : req.url});
+});
+
+app.listen(8004);

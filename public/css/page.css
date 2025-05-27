@@ -1,0 +1,32 @@
+* {
+	font-family: monospace;
+}
+body {
+	background-color: #ece7d5;
+}
+h1 {
+	font-size: 30px;
+}
+span.code {
+	background-color: #ff933e;
+	border-radius: 5px;
+	padding-left: 2px;
+	padding-right: 2px;
+}
+ul.navbar {
+	margin: 0px;
+	padding: 0px;
+	list-style-type: none;
+	background-color: #443b69;
+	overflow: hidden;
+}
+li.navbaritem {
+	float: right;
+}
+
+li.navbaritem a {
+	text-align: center;
+	padding: 5px;
+	color: #eef3eb;
+	display: block;
+}
