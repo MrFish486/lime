@@ -5,17 +5,18 @@ class page {
 		this.repthresh = repthresh || 0             ;
 		this.content   = content   || ""            ;
 		this.lastedit  = lastedit  || {
-			time : new Date() * 1,
-			user : require("./user.js").rootuser
+			time   : new Date() * 1,
+			userid : require("./user.js").rootuser.id
 		};
+		this.location  = "/page?name=" + title.replaceAll(" ", "_");
 	}
 	edit (user, content) {
 		if (user.reputation >= this.repthresh) {
 			this.content    = content;
 			user.reputation += 1     ;
 			this.lastedit   = {
-				time : new Date() * 1,
-				user : user
+				time   : new Date() * 1,
+				userid : user.id
 			}
 		}
 	}

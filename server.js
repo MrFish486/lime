@@ -31,12 +31,16 @@ var save = () => {
 
 var load = () => {
 	try {
-		pages = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8"));
+		pages = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8")).map(e => {
+			return new custom.page(e.title, e.repthresh, e.content, e.lastedit);
+		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/pages.json", error : e};
 	}
 	try {
-		users = JSON.parse(fs.readFileSync(__dirname + "/data/users.json", "utf8"));
+		users = JSON.parse(fs.readFileSync(__dirname + "/data/users.json", "utf8")).map(e => {
+			return new custom.user(e.username, e.password, e.reputation, e.accountcreationdate, e.id);
+		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/users.json", error : e};
 	}
@@ -48,10 +52,12 @@ var log = msg => {
 }
 
 try {
-	load();
+	log(JSON.stringify(load()));
 } catch (e) {
 	log("Fail while loading : " + e);
 }
+
+console.log(pages, users);
 
 app.use(bp.json({limit : "10mb"}));
 app.use(cors());
@@ -62,7 +68,9 @@ app.set("view engine", "ejs");
 app.get("/", (req, res) => {
 	res.render("index");
 });
-
+app.get("/api/rand", (req, res) => {
+	res.redirect((pages[Math.floor(Math.random() * pages.length)] || {location: "/"}).location);
+});
 app.use((req, res) => {
 	res.status(404).render("404", {page : req.url});
 });
