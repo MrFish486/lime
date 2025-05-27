@@ -71,8 +71,15 @@ app.get("/register", (req, res) => {
 	res.render("register");
 });
 app.post("/register", (req, res) => {
-	users.push(new custom.user.user(req.body.username, req.body.password, 0));
-	res.redirect("/");
+	if (users.map(e => e.username).includes(req.body.username)) {
+		res.status(409).render("generalerror", {title : "409 Conflict", error : "Resource already created."});
+	} else {
+		users.push(new custom.user.user(req.body.username, req.body.password, 0));
+		res.redirect("/");
+	}
+});
+app.get("/all", (req, res) => {
+	res.render("all", {users : users, pages : pages});
 });
 app.get("/api/rand", (req, res) => {
 	res.redirect((pages[Math.floor(Math.random() * pages.length)] || {location: "/"}).location);
@@ -87,7 +94,7 @@ app.get("/page", (req, res) => {
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
-		res.render("page", {page : pages[pages.map(e => e.title).indexOf(req.query.name)]});
+		res.render("page", {page : pages[pages.map(e => e.title).indexOf(req.query.name)], users : users});
 	}
 });
 app.get("/edit", (req, res) => {
@@ -101,12 +108,42 @@ app.post("/edit", (req, res) => {
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
+		if (!users[users.map(e => e.username).indexOf(req.body.username)]) {
+			res.status(404).render("generalerror", {title : "404 Resource not found", error : "There is no account with the username '" + req.body.username + "'"});
+			return;
+		}
 		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
-			pages[pages.map(e => e.title).indexOf(req.query.name)].content = req.body.content
-			res.redirect("/page?name=" + req.query.name);
+			if (!pages[pages.map(e => e.title).indexOf(req.query.name)].edit(users[users.map(e => e.username).indexOf(req.body.username)], req.body.content)) {
+				res.status(403).render("generalerror", {error : "Edit did not get published. You likely do not have enough reputation to edit this article.", title : "403 Authorization error"});
+			} else {
+				res.redirect("/page?name=" + req.query.name);
+			}
 		} else {
 			res.status(401).render("401");
 		}
+	}
+});
+app.get("/newpage", (req, res) => {
+	res.render("newpage");
+});
+app.post("/newpage", (req, res) => {
+	if (pages.map(e => e.title).includes(req.body.title)) {
+		res.status(409).render("generalerror", {title : "409 Conflict", error : "Resource already created."});
+	} else {
+		if (!users[users.map(e => e.username).indexOf(req.body.username)]) {
+			res.status(404).render("generalerror", {title : "404 Resource not found", error : "There is no account with the username '" + req.body.username + "'"});
+			return;
+		}
+		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
+			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation <= req.body.repthresh) {
+				res.redirect(pages[pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id})) - 1].location);
+			} else {
+				res.status(401).render("generalerror", {title : "401 Authentication falure", error : "You tried to create an article with a repthresh greater than your reputation"});
+			}
+		} else {
+			res.status(401).render("401");
+		}
+		pages.push(new custom.page.page(req.body.title, ));
 	}
 });
 app.use((req, res) => {

@@ -19,7 +19,9 @@ class page {
 				time   : new Date() * 1,
 				userid : user.id
 			}
+			return true;
 		}
+		return false;
 	}
 }
 

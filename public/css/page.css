@@ -54,3 +54,9 @@ button.searchbutton {
 button.searchbutton:hover {
 	background-color: #ff933e;
 }
+div.area {
+	padding: 20px;
+	margin-top: 20px;
+	background-color: #443b69;
+	color: #ece7d5;
+}

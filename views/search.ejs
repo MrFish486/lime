@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime - Search</title>
+		<link rel="stylesheet" href="/css/page.css"></link>
+		<link rel="stylesheet" href="/css/404.css"></link>
+	</head>
+	<body>
+		<ul class="navbar">
+			<li class="navbaritem"><a href="/">Home</a></li>
+			<li class="navbaritem"><a href="/api/rand">Random article</a></li>
+			<li class="navbaritem"><a href="/search">Search</a></li>
+			<li class="navbaritem"><a href="/register">Register</a></li>
+			<li class="navbaritem"><a href="/all">Lists</a></li>
+			<li class="navbaritem"><a href="/newpage">New page</a></li>
+		</ul>
+		<div class="centered">
+			<h1>Search</h1><br>
+			<input class="searchbar"></input><button class="searchbutton" onclick="window.location.href='/searchres?q=' + document.getElementsByClassName('searchbar')[0].value;">Search</button>
+		</div>
+	</body>
+</html>

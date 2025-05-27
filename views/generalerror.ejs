@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime <%= title || "Unknown error" %></title>
+		<link rel="stylesheet" href="/css/404.css"></link>
+	</head>
+	<body>
+		<div class="centerpopup">
+			<div class="box c">
+				<h1><%= title || "Unknown error" %></h1><br>
+				<a>An error occured. The details are below.</a><br><br>
+				<a><span class="code"><%= error %></span></a><br><br>
+				<a href="/">Home</a>
+			</div>
+		</div>
+	</body>
+</html>

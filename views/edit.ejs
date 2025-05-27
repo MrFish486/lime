@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime edit - <%= page.title %></title>
+		<link rel="stylesheet" href="css/page.css"></link>
+	</head>
+	<body>
+		<ul class="navbar">
+			<li class="navbaritem"><a href="/">Home</a></li>
+			<li class="navbaritem"><a href="/api/rand">Random article</a></li>
+			<li class="navbaritem"><a href="/search">Search</a></li>
+			<li class="navbaritem"><a href="/register">Register</a></li>
+			<li class="navbaritem"><a href="/all">Lists</a></li>
+			<li class="navbaritem"><a href="/newpage">New page</a></li>
+		</ul>
+		<div class="centered"v>
+			<h1>Edit Article</h1>
+			<a href="<%= page.location %>">View this page</a>
+			<hr></hr>
+			<h2><%= page.title %></h2>
+			<form method="POST" action="<%= page.editlocation %>">
+				<textarea name="content"><%= page.content %></textarea><br>
+				<a>Username:</a><br><input class="searchbar" name="username" type="text"></input><br>
+				<a>Password:</a><br><input class="searchbar" name="password" type="password"></input><br><br>
+				<button class="searchbutton" type="password">Publish</button>
+			</form>
+		</div>
+	</body>
+</html>

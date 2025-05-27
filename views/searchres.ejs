@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime - Search</title>
+		<link rel="stylesheet" href="/css/page.css"></link>
+		<link rel="stylesheet" href="/css/404.css"></link>
+	</head>
+	<body>
+		<ul class="navbar">
+			<li class="navbaritem"><a href="/">Home</a></li>
+			<li class="navbaritem"><a href="/api/rand">Random article</a></li>
+			<li class="navbaritem"><a href="/search">Search</a></li>
+			<li class="navbaritem"><a href="/register">Register</a></li>
+			<li class="navbaritem"><a href="/all">Lists</a></li>
+			<li class="navbaritem"><a href="/newpage">New page</a></li>
+		</ul>
+		<div class="centered">
+			<h2>Title matches</h2>
+			<% for (let i = 0; i < titlematches.length; i ++) { %>
+				<a href="<%= titlematches[i].location %>"><%= titlematches[i].title %></a>
+			<% } %>
+			<hr>
+			<h2>Content matches</h2>
+			<% for (let i = 0; i < contentmatches.length; i ++) { %>
+				<a href="<%= contentmatches[i].location %>"><%= contentmatches[i].title %></a>
+			<% } %>
+		</div>
+	</body>
+</html>
