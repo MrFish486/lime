@@ -8,7 +8,8 @@ class page {
 			time   : new Date() * 1,
 			userid : require("./user.js").rootuser.id
 		};
-		this.location  = "/page?name=" + title.replaceAll(" ", "_");
+		this.location  = "/page?name=" + title;
+		this.editlocation = "/edit?name=" + title;
 	}
 	edit (user, content) {
 		if (user.reputation >= this.repthresh) {

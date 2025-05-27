@@ -1,11 +1,15 @@
 * {
 	font-family: monospace;
+	user-select: none;
 }
 body {
 	background-color: #ece7d5;
 }
 h1 {
 	font-size: 30px;
+}
+h2 {
+	font-size: 20px;
 }
 span.code {
 	background-color: #ff933e;
@@ -30,5 +34,23 @@ li.navbaritem a {
 	display: block;
 }
 li.navbaritem a:hover {
+	background-color: #ff933e;
+}
+div.centered {
+	padding: 20px;
+	background-color: #eef3eb;
+	margin: 20px;
+}
+input.searchbar {
+	background-color: #eef3eb;
+	border: 2px solid black;
+	margin-right: 10px;
+}
+button.searchbutton {
+	background-color: #443b69;
+	color: #ece7d5;
+	border: 2px solid black;
+}
+button.searchbutton:hover {
 	background-color: #ff933e;
 }

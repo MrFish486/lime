@@ -40,7 +40,7 @@ var load = () => {
 	}
 	try {
 		users = JSON.parse(fs.readFileSync(__dirname + "/data/users.json", "utf8")).map(e => {
-			return new custom.user(e.username, e.password, e.reputation, e.accountcreationdate, e.id);
+			return new custom.user.user(e.username, e.password, e.reputation, e.accountcreationdate, e.id);
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/users.json", error : e};
@@ -58,8 +58,6 @@ try {
 	log("Fail while loading : " + e);
 }
 
-console.log(pages, users);
-
 app.use(bp.json({limit : "10mb"}));
 app.use(cors());
 app.use(bp.urlencoded({extended : true}));
@@ -69,8 +67,47 @@ app.set("view engine", "ejs");
 app.get("/", (req, res) => {
 	res.render("index");
 });
+app.get("/register", (req, res) => {
+	res.render("register");
+});
+app.post("/register", (req, res) => {
+	users.push(new custom.user.user(req.body.username, req.body.password, 0));
+	res.redirect("/");
+});
 app.get("/api/rand", (req, res) => {
 	res.redirect((pages[Math.floor(Math.random() * pages.length)] || {location: "/"}).location);
+});
+app.get("/search", (req, res) => {
+	res.render("search");
+});
+app.get("/searchres", (req, res) => {
+	res.render("searchres", {titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.includes(req.query.q))});
+});
+app.get("/page", (req, res) => {
+	if (!pages.map(e => e.title).includes(req.query.name)) {
+		res.status(404).render("404", {page : req.url});
+	} else {
+		res.render("page", {page : pages[pages.map(e => e.title).indexOf(req.query.name)]});
+	}
+});
+app.get("/edit", (req, res) => {
+	if (!pages.map(e => e.title).includes(req.query.name)) {
+		res.status(404).render("404", {page : req.url});
+	} else {
+		res.render("edit", {page : pages[pages.map(e => e.title).indexOf(req.query.name)]});
+	}
+});
+app.post("/edit", (req, res) => {
+	if (!pages.map(e => e.title).includes(req.query.name)) {
+		res.status(404).render("404", {page : req.url});
+	} else {
+		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
+			pages[pages.map(e => e.title).indexOf(req.query.name)].content = req.body.content
+			res.redirect("/page?name=" + req.query.name);
+		} else {
+			res.status(401).render("401");
+		}
+	}
 });
 app.use((req, res) => {
 	res.status(404).render("404", {page : req.url});
