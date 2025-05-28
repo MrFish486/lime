@@ -153,14 +153,14 @@ app.post("/newpage", (req, res) => {
 		}
 		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
 			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation <= req.body.repthresh) {
-				res.redirect(pages[pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id})) - 1].location);
+				pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id}));
+				res.redirect(pages[pages.length - 1].location);
 			} else {
 				res.status(401).render("generalerror", {title : "401 Authentication falure", error : "You tried to create an article with a repthresh greater than your reputation"});
 			}
 		} else {
 			res.status(401).render("401");
 		}
-		pages.push(new custom.page.page(req.body.title, ));
 	}
 });
 app.get("/admin", (req, res) => {
