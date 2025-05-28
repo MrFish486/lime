@@ -151,11 +151,11 @@ app.post("/newpage", (req, res) => {
 			res.status(404).render("generalerror", {title : "404 Resource not found", error : "There is no account with the username '" + req.body.username + "'"});
 			return;
 		} else if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
-			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation >= req.body.repthresh) {
+			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation < req.body.repthresh) {
+				res.status(401).render("generalerror", {title : "401 Authentication falure", error : "You tried to create an article with a repthresh greater than your reputation"});
+			} else {
 				pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id}));
 				res.redirect(pages[pages.length - 1].location);
-			} else {
-				res.status(401).render("generalerror", {title : "401 Authentication falure", error : "You tried to create an article with a repthresh greater than your reputation"});
 			}
 		} else {
 			res.status(401).render("401");
