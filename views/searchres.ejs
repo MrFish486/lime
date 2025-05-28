@@ -17,12 +17,12 @@
 		<div class="centered">
 			<h2>Title matches</h2>
 			<% for (let i = 0; i < titlematches.length; i ++) { %>
-				<a href="<%= titlematches[i].location %>"><%= titlematches[i].title %></a>
+				<a href="<%= titlematches[i].location %>"><%= titlematches[i].title %></a><br>
 			<% } %>
 			<hr>
 			<h2>Content matches</h2>
 			<% for (let i = 0; i < contentmatches.length; i ++) { %>
-				<a href="<%= contentmatches[i].location %>"><%= contentmatches[i].title %></a>
+				<a href="<%= contentmatches[i].location %>"><%= contentmatches[i].title %></a><br>
 			<% } %>
 		</div>
 	</body>

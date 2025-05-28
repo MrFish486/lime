@@ -15,9 +15,9 @@
 		</ul>
 		<div class="centered"v>
 			<h1>Article</h1>
-			<a href="<%= page.editlocation %>">Edit this page</a><br>
-			<a>You need to have at least <%= page.repthresh %> reputation to edit this page.</a><br>
-			<a>This page was last edited at <%= new Date(page.lastedit.time).toString() %> by <%= (users[users.map(e=>e.id).indexOf(page.lastedit.userid)] || {username:"root"}).username %>.</a>
+			<a href="<%= page.editlocation %>">Edit this page</a><br><br>
+			<a>You need to have at least <%= page.repthresh %> reputation to edit this page.</a><br><br>
+			<a>This page was last edited at <%= new Date(page.lastedit.time).toLocaleString() %> by '<%= (users[users.map(e=>e.id).indexOf(page.lastedit.userid)] || {username:"root"}).username %>'.</a>
 			<hr></hr>
 			<h2><%= page.title %></h2>
 			<p><%= page.content %></p>

@@ -67,6 +67,8 @@ var log = msg => {
 	console.log(`${new Date().toISOString()} (` + "\x1b[1;38;5;11mINFO" + "\x1b[0m" + `) ${msg}`);
 };
 
+users.push(custom.user.rootuser);
+
 try {
 	log(JSON.stringify(load()));
 } catch (e) {

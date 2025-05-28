@@ -20,13 +20,17 @@
 				<div class="area">
 					<a>Username              : <%= users[i].username %></a><br>
 					<a>Reputation            : <%= users[i].reputation %></a><br>
-					<a>Account creation date : <%= new Date(users[i].accountcreationdate).toString() %></a>
+					<a>Account creation date : <%= new Date(users[i].accountcreationdate).toLocaleString() %></a>
 				</div>
 			<% } %>
 			<hr>
 			<h2>Pages</h2>
 			<% for (let i = 0; i < pages.length; i ++) { %>
-				<a href="<%= pages[i].location %>"><%= pages[i].title %></a><br>
+				<div class="area">
+					<a class="link" href="<%= pages[i].location %>"><%= pages[i].title %></a><br>
+					<a>Reputation threshold : <%= pages[i].repthresh %></a><br>
+					<a>Last edit            : by '<%= users[users.map(e => e.id).indexOf(pages[i].lastedit.userid)].username %>' at <%= new Date(pages[i].lastedit.time) %></a>
+				</div>
 			<% } %>
 		</div>
 	</body>
