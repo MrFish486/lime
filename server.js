@@ -150,9 +150,8 @@ app.post("/newpage", (req, res) => {
 		if (!users[users.map(e => e.username).indexOf(req.body.username)]) {
 			res.status(404).render("generalerror", {title : "404 Resource not found", error : "There is no account with the username '" + req.body.username + "'"});
 			return;
-		}
-		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
-			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation <= req.body.repthresh) {
+		} else if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
+			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation >= req.body.repthresh) {
 				pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id}));
 				res.redirect(pages[pages.length - 1].location);
 			} else {
