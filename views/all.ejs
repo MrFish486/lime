@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<title>Lime - Search</title>
+		<title>Lime - Lists</title>
 		<link rel="stylesheet" href="/css/page.css"></link>
 		<link rel="stylesheet" href="/css/404.css"></link>
 	</head>
@@ -29,7 +29,8 @@
 				<div class="area">
 					<a class="link" href="<%= pages[i].location %>"><%= pages[i].title %></a><br>
 					<a>Reputation threshold : <%= pages[i].repthresh %></a><br>
-					<a>Last edit            : by '<%= (users[users.map(e => e.id).indexOf(pages[i].lastedit.userid)] || {username: "???"}).username %>' at <%= new Date(pages[i].lastedit.time) %></a>
+					<a>Last edit            : by '<%= (users[users.map(e => e.id).indexOf(pages[i].lastedit.userid)] || {username: "???"}).username %>' at <%= new Date(pages[i].lastedit.time) %></a><br>
+					<a>Creator              : <%= (users[users.map(e => e.id).indexOf(pages[i].creatorid)] || {"username" : "???"}).username %></a>
 				</div>
 			<% } %>
 		</div>

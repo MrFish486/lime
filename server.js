@@ -12,7 +12,7 @@ custom.user = require("./user.js");
 
 var app = express();
 
-var pages = [];
+var pages = [custom.user.rootuser];
 var users = [];
 
 var save = () => {
@@ -33,7 +33,7 @@ var load = () => {
 	try {
 		let q = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8"))
 		pages = q.map(e => {
-			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit);
+			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit, e.creatorid);
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/pages.json", error : e};
@@ -66,8 +66,6 @@ var update = () => {
 var log = msg => {
 	console.log(`${new Date().toISOString()} (` + "\x1b[1;38;5;11mINFO" + "\x1b[0m" + `) ${msg}`);
 };
-
-users.push(custom.user.rootuser);
 
 try {
 	log(JSON.stringify(load()));
@@ -154,7 +152,7 @@ app.post("/newpage", (req, res) => {
 			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation < req.body.repthresh) {
 				res.status(401).render("generalerror", {title : "401 Authentication falure", error : "You tried to create an article with a repthresh greater than your reputation"});
 			} else {
-				pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id}));
+				pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id}, users[users.map(e => e.username).indexOf(req.body.username)].id));
 				res.redirect(pages[pages.length - 1].location);
 			}
 		} else {
