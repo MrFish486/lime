@@ -1,0 +1,18 @@
+import api
+import time
+import json
+
+"""
+chive : a lime archive bot
+                 -----
+"""
+
+l = api.lime("http://73.223.68.236:8004/", "archive_bot", "chive")
+
+#while True:
+if True:	
+	with open("users.json", "w") as u:
+		u.write(json.dumps(l.list_users()))
+	with open("pages.json", "w") as p:
+		p.write(json.dumps(l.list_pages()))
+	time.sleep(60)
