@@ -18,7 +18,8 @@
 			<a href="<%= page.editlocation %>">Edit this page</a><br><br>
 			<a>You need to have at least <%= page.repthresh %> reputation to edit this page.</a><br><br>
 			<a>This page was last edited at <%= new Date(page.lastedit.time).toLocaleString() %> by '<%= (users[users.map(e => e.id).indexOf(page.lastedit.userid)] || {username:"root"}).username %>'.</a><br><br>
-			<a>This page was created by '<%= (users[users.map(e => e.id).indexOf(page.creatorid)] || {"username" : "???"}).username %>'.</a>
+			<a>This page was created by '<%= (users[users.map(e => e.id).indexOf(page.creatorid)] || {"username" : "???"}).username %>'.</a><br><br>
+			<a>This page has <%= page.views %> views and <%= page.edits %> edits</a>
 			<hr></hr>
 			<h2><%= page.title %></h2>
 			<pre><%= page.content %></pre>

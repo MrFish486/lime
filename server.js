@@ -33,14 +33,14 @@ var load = () => {
 	try {
 		let q = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8"))
 		pages = q.map(e => {
-			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit, e.creatorid);
+			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit, e.creatorid, e.views, e.edits);
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/pages.json", error : e};
 	}
 	try {
 		users = JSON.parse(fs.readFileSync(__dirname + "/data/users.json", "utf8")).map(e => {
-			return new custom.user.user(e.username, e.password, e.reputation, e.accountcreationdate, e.id);
+			return new custom.user.user(e.username, e.password, e.reputation, e.accountcreationdate, e.id, e.special);
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/users.json", error : e};
@@ -129,6 +129,7 @@ app.get("/page", (req, res) => {
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
+		pages[pages.map(e => e.title).indexOf(req.query.name)].views ++;
 		res.render("page", {page : pages[pages.map(e => e.title).indexOf(req.query.name)], users : users});
 	}
 });
@@ -172,7 +173,7 @@ app.post("/newpage", (req, res) => {
 			if (users[users.map(e => e.username).indexOf(req.body.username)].reputation < req.body.repthresh) {
 				res.status(401).render("generalerror", {title : "401 Authentication falure", error : "You tried to create an article with a repthresh greater than your reputation"});
 			} else {
-				pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id}, users[users.map(e => e.username).indexOf(req.body.username)].id));
+				pages.push(new custom.page.page(req.body.title, req.body.repthresh, "", {time : new Date() * 1, userid : users[users.map(e => e.username).indexOf(req.body.username)].id}, users[users.map(e => e.username).indexOf(req.body.username)].id, 0, 0));
 				res.redirect(pages[pages.length - 1].location);
 			}
 		} else {

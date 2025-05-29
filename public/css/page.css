@@ -36,6 +36,19 @@ li.navbaritem a {
 li.navbaritem a:hover {
 	background-color: #ff933e;
 }
+li.navbaritems {
+	float: right;
+}
+li.navbaritems a {
+	text-align: center;
+	padding: 5px;
+	background-color: #ff3d4a;
+	color: #eef3eb;
+	display: block;
+}
+li.navbaritems a:hover {
+	background-color: #ff933e;
+}
 div.centered {
 	padding: 20px;
 	background-color: #eef3eb;
@@ -58,6 +71,12 @@ div.area {
 	padding: 20px;
 	margin-top: 20px;
 	background-color: #443b69;
+	color: #ece7d5;
+}
+div.areas {
+	padding: 20px;
+	margin-top: 20px;
+	background-color: #ff3d4a;
 	color: #ece7d5;
 }
 a.link {

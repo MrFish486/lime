@@ -1,6 +1,6 @@
 #!/usr/bin/nodejs
 class page {
-	constructor (title, repthresh, content, lastedit, creatorid) {
+	constructor (title, repthresh, content, lastedit, creatorid, views, edits) {
 		this.title     = title     || "Unnamed page";
 		this.repthresh = repthresh || 0             ;
 		this.content   = content   || ""            ;
@@ -11,6 +11,8 @@ class page {
 		this.location  = "/page?name=" + title;
 		this.editlocation = "/edit?name=" + title;
 		this.creatorid = creatorid;
+		this.views = views || 0;
+		this.edits = edits || 0;
 	}
 	edit (user, content) {
 		if (user.reputation >= this.repthresh) {
@@ -20,6 +22,7 @@ class page {
 				time   : new Date() * 1,
 				userid : user.id
 			}
+			this.edits ++;
 			return true;
 		}
 		return false;
