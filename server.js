@@ -99,6 +99,26 @@ app.get("/all", (req, res) => {
 app.get("/api/rand", (req, res) => {
 	res.redirect((pages[Math.floor(Math.random() * pages.length)] || {location: "/"}).location);
 });
+app.get("/api/list/users", (req, res) => {
+	res.json(users.map(e => {return {"username": e.username, "reputation": e.reputation, "accountcreationdate": e.accountcreationdate, "id": e.id}}));
+});
+app.get("/api/list/pages", (req, res) => {
+	res.json(pages);
+});
+app.get("/api/search", (req, res) => {
+	res.json({titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.includes(req.query.q))});
+});
+app.post("/api/queryaccount", (req, res) => {
+	if (users[users.map(e => e.username).indexOf(req.body.username)]) {
+		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
+			res.json({code : 0, message : "Authentication succeeded."});
+		} else {
+			res.json({code : 2, message : "Incorrect password."});
+		}
+	} else {
+		res.json({code : 1, message : "Account doesn't exist."});
+	}
+});
 app.get("/search", (req, res) => {
 	res.render("search");
 });
