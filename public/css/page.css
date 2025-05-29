@@ -63,3 +63,6 @@ div.area {
 a.link {
 	color: #ff933e;
 }
+pre {
+	white-space: pre-line;
+}
