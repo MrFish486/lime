@@ -96,6 +96,9 @@ app.post("/register", (req, res) => {
 app.get("/all", (req, res) => {
 	res.render("all", {users : users, pages : pages});
 });
+app.get("/acknowledgements", (req, res) => {
+	res.render("acknowledgements");
+});
 app.get("/api/rand", (req, res) => {
 	res.redirect((pages[Math.floor(Math.random() * pages.length)] || {location: "/"}).location);
 });
