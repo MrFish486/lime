@@ -1,6 +1,11 @@
-import api
 import time
 import json
+import sys
+import os
+
+sys.path.append(os.getcwd() + "/..")
+
+import api
 
 """
 chive : a lime archive bot
