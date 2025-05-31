@@ -6,6 +6,7 @@ const fs      = require("fs");
 const cp      = require("child_process");
 
 const custom = {};
+const banned = {};
 
 custom.page = require("./page.js");
 custom.user = require("./user.js");
@@ -26,6 +27,11 @@ var save = () => {
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/users.json", error : e};
 	}
+	try {
+		fs.writeFileSync(__dirname + "/data/banned.json", JSON.stringify(users));
+	} catch (e) {
+		return {status : "fail", file : __dirname + "/data/banned.json", error : e};
+	}
 	return {status : "success"};
 };
 
@@ -44,6 +50,11 @@ var load = () => {
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/users.json", error : e};
+	}
+	try {
+		banned = JSON.parse(fs.readFileSync(__dirname + "/data/banned.json", "utf8"));
+	} catch (e) {
+		return {status : "fail", file : __dirname + "/data/banned.json", error : e};
 	}
 	return {status : "success"};
 }
@@ -78,14 +89,27 @@ app.use(cors());
 app.use(bp.urlencoded({extended : true}));
 app.use(express.static(__dirname + "/public"));
 app.set("view engine", "ejs");
+app.set("trust proxy", true);
 
 app.get("/", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("index");
 });
 app.get("/register", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("register");
 });
 app.post("/register", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	if (users.map(e => e.username).includes(req.body.username)) {
 		res.status(409).render("generalerror", {title : "409 Conflict", error : "Resource already created."});
 	} else {
@@ -94,24 +118,52 @@ app.post("/register", (req, res) => {
 	}
 });
 app.get("/all", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("all", {users : users, pages : pages});
 });
 app.get("/acknowledgements", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("acknowledgements");
 });
 app.get("/api/rand", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.redirect((pages[Math.floor(Math.random() * pages.length)] || {location: "/"}).location);
 });
 app.get("/api/list/users", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.json(users.map(e => {return {"username": e.username, "reputation": e.reputation, "accountcreationdate": e.accountcreationdate, "id": e.id}}));
 });
 app.get("/api/list/pages", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.json(pages);
 });
 app.get("/api/search", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.json({titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.includes(req.query.q))});
 });
 app.post("/api/queryaccount", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	if (users[users.map(e => e.username).indexOf(req.body.username)]) {
 		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
 			res.json({code : 0, message : "Authentication succeeded."});
@@ -123,12 +175,24 @@ app.post("/api/queryaccount", (req, res) => {
 	}
 });
 app.get("/search", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("search");
 });
 app.get("/searchres", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("searchres", {titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.includes(req.query.q))});
 });
 app.get("/page", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
@@ -137,6 +201,10 @@ app.get("/page", (req, res) => {
 	}
 });
 app.get("/edit", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
@@ -144,6 +212,10 @@ app.get("/edit", (req, res) => {
 	}
 });
 app.post("/edit", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
@@ -163,9 +235,17 @@ app.post("/edit", (req, res) => {
 	}
 });
 app.get("/newpage", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("newpage");
 });
 app.post("/newpage", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	if (pages.map(e => e.title).includes(req.body.title)) {
 		res.status(409).render("generalerror", {title : "409 Conflict", error : "Resource already created."});
 	} else {
@@ -185,14 +265,26 @@ app.post("/newpage", (req, res) => {
 	}
 });
 app.get("/admin", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.render("admin");
 });
 app.post("/admin", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	if (req.body.key == custom.user.rootuser.password) {
 		res.send(eval(req.body.script || ""));
 	}
 });
 app.use((req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
 	res.status(404).render("404", {page : req.url});
 });
 
