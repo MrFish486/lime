@@ -3,6 +3,9 @@
 	<head>
 		<title>Lime edit - <%= page.title %></title>
 		<link rel="stylesheet" href="css/page.css"></link>
+		<script src="/js/edit-addon-manager.js"></script>
+		<script src="/js/edit-addons/notab.js"></script>
+		<script src="/js/edit-EAM-runner.js"></script>
 	</head>
 	<body>
 		<ul class="navbar">
@@ -17,6 +20,10 @@
 		<div class="centered"v>
 			<h1>Edit Article</h1>
 			<a href="<%= page.location %>">View this page</a>
+			<hr></hr>
+			<h2>Addon scripts</h2>
+			<div id="addonarea">
+			</div>
 			<hr></hr>
 			<h2><%= page.title %></h2>
 			<form method="POST" action="<%= page.editlocation %>">

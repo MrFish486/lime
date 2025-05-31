@@ -83,6 +83,6 @@ a.link {
 	color: #ff933e;
 }
 pre {
-	white-space: pre-line;
+	white-space: pre-wrap;
 	word-break: break-all;
 }
