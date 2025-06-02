@@ -61,6 +61,7 @@ var load = () => {
 
 var update = () => {
 	log("UPDATE");
+	save();
 	cp.exec("git pull");
 	cp.exec("npm i");
 	setTimeout(() => {
