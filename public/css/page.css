@@ -24,8 +24,9 @@ ul.navbar {
 	background-color: #443b69;
 	overflow: hidden;
 	position: fixed;
-	top: 5px;
-	right: 5px;
+	top: 1%;
+	left: 1%;
+	width: 98%;
 }
 li.navbaritem {
 	float: right;
@@ -53,9 +54,10 @@ li.navbaritems a:hover {
 	background-color: #ff933e;
 }
 div.centered {
-	padding: 20px;
+	padding: 1%;
 	background-color: #eef3eb;
-	margin: 20px;
+	margin: 1%;
+
 }
 input.searchbar {
 	background-color: #eef3eb;
