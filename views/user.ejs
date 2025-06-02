@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime - User</title>
+		<link rel="stylesheet" href="/css/page.css"></link>
+		<link rel="stylesheet" href="/css/404.css"></link>
+	</head>
+	<body>
+		<ul class="navbar">
+			<li class="navbaritem"><a href="/">Home</a></li>
+			<li class="navbaritem"><a href="/api/rand">Random article</a></li>
+			<li class="navbaritem"><a href="/search">Search</a></li>
+			<li class="navbaritem"><a href="/register">Register</a></li>
+			<li class="navbaritems"><a href="/all">Lists</a></li>
+			<li class="navbaritem"><a href="/newpage">New page</a></li>
+			<li class="navbaritem"><a href="/acknowledgements">Acknowledgements</a></li>
+		</ul>
+		<div class="centered">
+			<h1>User page</h1>
+			<hr>
+			<% if (user.special) { %>
+				<div class="areas">
+					<a>Username              : <%= user.username %></a><br>
+					<a>Reputation            : <%= user.reputation %></a><br>
+					<a>Account creation date : <%= new Date(user.accountcreationdate).toLocaleString() %></a>
+				</div>
+			<% } else { %>
+				<div class="area">
+					<a>Username              : <%= user.username %></a><br>
+					<a>Reputation            : <%= user.reputation %></a><br>
+					<a>Account creation date : <%= new Date(user.accountcreationdate).toLocaleString() %></a>
+				</div>
+			<% } %>
+		</div>
+	</body>
+</html>

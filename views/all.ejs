@@ -22,13 +22,15 @@
 					<div class="areas">
 						<a>Username              : <%= users[i].username %></a><br>
 						<a>Reputation            : <%= users[i].reputation %></a><br>
-						<a>Account creation date : <%= new Date(users[i].accountcreationdate).toLocaleString() %></a>
+						<a>Account creation date : <%= new Date(users[i].accountcreationdate).toLocaleString() %></a><br>
+						<a href="<%= users[i].location %>" class="link">Visit page</a>
 					</div>
 				<% } else { %>
 					<div class="area">
 						<a>Username              : <%= users[i].username %></a><br>
 						<a>Reputation            : <%= users[i].reputation %></a><br>
-						<a>Account creation date : <%= new Date(users[i].accountcreationdate).toLocaleString() %></a>
+						<a>Account creation date : <%= new Date(users[i].accountcreationdate).toLocaleString() %></a><br>
+						<a href="<%= users[i].location %>" class="link">Visit page</a>
 					</div>
 				<% } %>
 			<% } %>

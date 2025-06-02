@@ -10,6 +10,7 @@ const banned = {};
 
 custom.page = require("./page.js");
 custom.user = require("./user.js");
+custom.comment = require("./comment.js");
 
 var app = express();
 
@@ -39,7 +40,7 @@ var load = () => {
 	try {
 		let q = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8"))
 		pages = q.map(e => {
-			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit, e.creatorid, e.views, e.edits);
+			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit, e.creatorid, e.views, e.edits, e.comments);
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/pages.json", error : e};
@@ -263,6 +264,34 @@ app.post("/newpage", (req, res) => {
 		} else {
 			res.status(401).render("401");
 		}
+	}
+});
+app.post("/comment", (req, res) => {
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
+	if (!users[users.map(e => e.username).indexOf(req.body.username)]) {
+		res.status(404).render("generalerror", {title : "404 Resource not found", error : "There is no account with the username '" + req.body.username + "'"});
+		return;
+	} else if (!pages.map(e => e.title).includes(req.query.name)) {
+		res.status(404).render("generalerror", {title : "404 Resource not found", error : "The page '" + req.query.name + "' doesn't exist."});
+	} else if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
+		pages[pages.map(e => e.title).indexOf(req.query.name)].comments.push(new custom.comment.comment(users[users.map(e => e.username).indexOf(req.body.username)].id, req.body.content));
+		res.redirect(pages[pages.map(e => e.title).indexOf(req.query.name)].location);
+	} else {
+		res.status(401).render("401");
+	}
+});
+app.get("/user", (req, res) => {	
+	if (Object.keys(banned).includes(req.ip)) {
+		res.status(403).send(banned[req.ip]);
+		return;
+	}
+	if (!users[users.map(e => e.username).indexOf(req.query.name)]) {
+		res.status(404).render("generalerror", {title : "404 Resource not found", error : "The user '" + req.query.name + "' doesn't exist."});
+	} else {
+		res.render("user", {user : users[users.map(e => e.username).indexOf(req.query.name)]});
 	}
 });
 app.get("/admin", (req, res) => {

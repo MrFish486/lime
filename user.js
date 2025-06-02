@@ -7,7 +7,8 @@ class user {
 		this.accountcreationdate = accountcreationdate || new Date();
 		this.id                  = id || require("uuid").v4()       ;
 		this.special             = special || false                 ;
-	}	
+		this.location            = "/user?name=" + username         ;
+	}
 }
 
 module.exports.user = user;

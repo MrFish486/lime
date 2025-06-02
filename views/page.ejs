@@ -18,12 +18,26 @@
 			<h1>Article</h1>
 			<a href="<%= page.editlocation %>">Edit this page</a><br><br>
 			<a>You need to have at least <%= page.repthresh %> reputation to edit this page.</a><br><br>
-			<a>This page was last edited at <%= new Date(page.lastedit.time).toLocaleString() %> by '<%= (users[users.map(e => e.id).indexOf(page.lastedit.userid)] || {username:"root"}).username %>'.</a><br><br>
-			<a>This page was created by '<%= (users[users.map(e => e.id).indexOf(page.creatorid)] || {"username" : "???"}).username %>'.</a><br><br>
+			<a>This page was last edited at <%= new Date(page.lastedit.time).toLocaleString() %> by '<a class="link" href="<%= (users[users.map(e => e.id).indexOf(page.lastedit.userid)] || {location : "/"}).location %>"><%= (users[users.map(e => e.id).indexOf(page.lastedit.userid)] || {username : "???"}).username %></a>'.</a><br><br>
+			<a>This page was created by '<a class="link" href="<%= (users[users.map(e => e.id).indexOf(page.creatorid)] || {location : "/"}).location %>"><%= (users[users.map(e => e.id).indexOf(page.creatorid)] || {username : "???"}).username %></a>'.</a><br><br>
 			<a>This page has <%= page.views %> view(s) and <%= page.edits %> edit(s)</a>
 			<hr></hr>
 			<h2><%= page.title %></h2>
 			<pre><%= page.content %></pre>
+			<hr></hr>
+			<h2>Comments</h2>
+			<form method="POST" action="/comment?name=<%= page.title %>">
+				<textarea name="content"></textarea><br>
+				<a>Username:</a><br><input class="searchbar" name="username" type="text"></input><br>
+				<a>Password:</a><br><input class="searchbar" name="password" type="password"></input><br><br>
+				<button class="searchbutton" type="submit">Post</button>
+			</form>
+			<% for (let i = 0; i < page.comments.length; i ++) { %>
+				<div class="area">
+					<a>(<%= users[users.map(e => e.id).indexOf(page.comments[i].userid)].username %>)</a><br><br>
+					<a><%= page.comments[i].content %></a>
+				</div>
+			<% } %>
 		</div>
 	</body>
 </html>
