@@ -86,6 +86,18 @@ try {
 	log("Fail while loading : " + e);
 }
 
+setInterval(() => {
+	log("Cleaner run start");
+	for (let i = 0; i < pages.length; i ++) {
+		if (pages[i].content == "") {
+			log("Cleaner removed page '" + pages[i].title + "'");
+			pages.splice(i, 1);
+			i --;
+		}
+	}
+	log("Cleaner run end");
+}, 3600000);
+
 app.use(bp.json({limit : "10mb"}));
 app.use(cors());
 app.use(bp.urlencoded({extended : true}));

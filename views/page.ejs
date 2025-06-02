@@ -35,7 +35,7 @@
 			</form>
 			<% for (let i = 0; i < page.comments.length; i ++) { %>
 				<div class="area">
-					<a>(<%= users[users.map(e => e.id).indexOf(page.comments[i].userid)].username %>)</a><br><br>
+					<a>(<a class="link" href="<%= users[users.map(e => e.id).indexOf(page.comments[i].userid)].location %>"><%= users[users.map(e => e.id).indexOf(page.comments[i].userid)].username %></a>)</a><br><br>
 					<a><%= page.comments[i].content %></a>
 				</div>
 			<% } %>
