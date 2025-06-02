@@ -28,7 +28,7 @@ var save = () => {
 		return {status : "fail", file : __dirname + "/data/users.json", error : e};
 	}
 	try {
-		fs.writeFileSync(__dirname + "/data/banned.json", JSON.stringify(users));
+		fs.writeFileSync(__dirname + "/data/banned.json", JSON.stringify(banned));
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/banned.json", error : e};
 	}
