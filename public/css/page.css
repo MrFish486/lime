@@ -24,6 +24,8 @@ ul.navbar {
 	background-color: #443b69;
 	overflow: hidden;
 	position: fixed;
+	top: 5px;
+	right: 5px;
 }
 li.navbaritem {
 	float: right;
