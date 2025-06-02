@@ -23,6 +23,7 @@ ul.navbar {
 	list-style-type: none;
 	background-color: #443b69;
 	overflow: hidden;
+	position: fixed;
 }
 li.navbaritem {
 	float: right;
