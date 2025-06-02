@@ -40,7 +40,7 @@ var load = () => {
 	try {
 		let q = JSON.parse(fs.readFileSync(__dirname + "/data/pages.json", "utf8"))
 		pages = q.map(e => {
-			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit, e.creatorid, e.views, e.edits, e.comments);
+			return new custom.page.page(e.title, e.repthresh, e.content, e.lastedit, e.creatorid, e.views, e.edits, e.comments || []);
 		});
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/pages.json", error : e};
