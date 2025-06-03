@@ -6,7 +6,7 @@ const fs      = require("fs");
 const cp      = require("child_process");
 
 const custom = {};
-const banned = {};
+var banned = {};
 
 custom.page = require("./page.js");
 custom.user = require("./user.js");
@@ -171,7 +171,7 @@ app.get("/api/search", (req, res) => {
 		res.status(403).send(banned[req.ip]);
 		return;
 	}
-	res.json({titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.includes(req.query.q))});
+	res.json({titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.toLowerCase().includes(req.query.q.toLowerCase()))});
 });
 app.post("/api/queryaccount", (req, res) => {
 	if (Object.keys(banned).includes(req.ip)) {
@@ -200,7 +200,7 @@ app.get("/searchres", (req, res) => {
 		res.status(403).send(banned[req.ip]);
 		return;
 	}
-	res.render("searchres", {titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.includes(req.query.q))});
+	res.render("searchres", {titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.toLowerCase().includes(req.query.q.toLowerCase()))});
 });
 app.get("/page", (req, res) => {
 	if (Object.keys(banned).includes(req.ip)) {
