@@ -64,13 +64,16 @@ input.searchbar {
 	border: 2px solid black;
 	margin-right: 10px;
 }
-button.searchbutton {
+button.searchbutton, input[type=file]::file-selector-button {
 	background-color: #443b69;
 	color: #ece7d5;
 	border: 2px solid black;
 }
-button.searchbutton:hover {
+button.searchbutton:hover, input[type=file]::file-selector-button:hover {
 	background-color: #ff933e;
+}
+button.searchbutton:active, input[type=file]::file-selector-button:active {
+	background-color: #ff3d4a;
 }
 div.area {
 	padding: 20px;
@@ -90,4 +93,7 @@ a.link {
 pre {
 	white-space: pre-wrap;
 	word-break: break-all;
+}
+input[type=file]::file-selector-button {
+	font-family: monospace;
 }

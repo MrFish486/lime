@@ -4,6 +4,8 @@ const cors    = require("cors");
 const bp      = require("body-parser");
 const fs      = require("fs");
 const cp      = require("child_process");
+const multer  = require("multer");
+var about = "";
 
 const custom = {};
 var banned = {};
@@ -13,9 +15,11 @@ custom.user = require("./user.js");
 custom.comment = require("./comment.js");
 
 var app = express();
+var user_uploads = multer({dest : __dirname + "/data/uploads"});
 
-var pages = [custom.user.rootuser];
-var users = [];
+var pages   = [];
+var users   = [custom.user.rootuser];
+var uploads = [];
 
 var save = () => {
 	try {
@@ -57,73 +61,93 @@ var load = () => {
 	} catch (e) {
 		return {status : "fail", file : __dirname + "/data/banned.json", error : e};
 	}
+	try {
+		about = fs.readFileSync(__dirname + "/data/about.txt", "utf8");
+	} catch (e) {
+		return {status : "fail", file : __dirname + "/data/about.txt", error : e};
+	}
 	return {status : "success"};
 }
 
 var update = () => {
-	log("UPDATE");
+	log("Starting update.", 1);
 	save();
+	log("Pages saved.", 1);
 	cp.exec("git pull");
+	log("Code pulled", 1);
 	cp.exec("npm i");
+	log("Modules installed", 1);
 	setTimeout(() => {
 		cp.spawn(process.argv.shift(), process.argv, {
 			cwd : process.cwd(),
 			detached : true,
 			stdio : "inherit"
 		});
-		log("Killing self... bleh.");
+		log("New process configured, killing self.", 1);
 		process.exit();
 	});
 };
 
-var log = msg => {
-	console.log(`${new Date().toISOString()} (` + "\x1b[1;38;5;11mINFO" + "\x1b[0m" + `) ${msg}`);
+var log = (msg, priority) => {
+	priority = priority || 0;
+	let p = {
+		0 : "\x1b[1;38;5;81mINFO",
+		1 : "\x1b[1;38;5;208mWARN",
+		2 : "\x1b[1;38;5;124mBAD!"
+	}
+	console.log(`${new Date().toISOString()} (${p[priority]}\x1b[0m) ${msg}`);
 };
 
 try {
 	log(JSON.stringify(load()));
 } catch (e) {
-	log("Fail while loading : " + e);
+	log("Fail while loading : " + e, 2);
 }
 
 setInterval(() => {
-	log("Cleaner run start");
+	log("Starting cleaner.");
 	for (let i = 0; i < pages.length; i ++) {
+		let flag = false;
+		for (let e = 0; e < pages[i].comments.length; e ++) {
+			if (pages[i].comments[e].content == "@REPORT" && users.filter(q => q.id == pages[i].comments[e].userid)[0].id == users[0].id) flag = true;
+		}
 		if (pages[i].content == "") {
-			log("Cleaner removed page '" + pages[i].title + "'");
+			log("Removed page '" + pages[i].title + "' because it is empty.");
+			pages.splice(i, 1);
+			i --;
+		} else if (flag) {
+			log("Removed page '" + pages[i].title + "' because it was flagged by the root user.", 1);
 			pages.splice(i, 1);
 			i --;
 		}
 	}
-	log("Cleaner run end");
+	log("Cleaner finished.");
 }, 3600000);
+
 
 app.use(bp.json({limit : "10mb"}));
 app.use(cors());
 app.use(bp.urlencoded({extended : true}));
 app.use(express.static(__dirname + "/public"));
+app.use("/uploads/", express.static(__dirname + "/data/uploads"));
 app.set("view engine", "ejs");
 app.set("trust proxy", true);
 
-app.get("/", (req, res) => {
+app.use((req, res, next) => {
 	if (Object.keys(banned).includes(req.ip)) {
 		res.status(403).send(banned[req.ip]);
-		return;
+	} else {
+		next();
 	}
+});
+
+app.get("/", (req, res) => {
 	res.render("index");
 });
 app.get("/register", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.render("register");
 });
 app.post("/register", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (users.map(e => e.username).includes(req.body.username)) {
 		res.status(409).render("generalerror", {title : "409 Conflict", error : "Resource already created."});
 	} else {
@@ -132,52 +156,24 @@ app.post("/register", (req, res) => {
 	}
 });
 app.get("/all", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.render("all", {users : users, pages : pages});
 });
 app.get("/acknowledgements", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.render("acknowledgements");
 });
 app.get("/api/rand", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.redirect((pages[Math.floor(Math.random() * pages.length)] || {location: "/"}).location);
 });
 app.get("/api/list/users", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.json(users.map(e => {return {"username": e.username, "reputation": e.reputation, "accountcreationdate": e.accountcreationdate, "id": e.id}}));
 });
 app.get("/api/list/pages", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.json(pages);
 });
 app.get("/api/search", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.json({titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.toLowerCase().includes(req.query.q.toLowerCase()))});
-});
+})
 app.post("/api/queryaccount", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (users[users.map(e => e.username).indexOf(req.body.username)]) {
 		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
 			res.json({code : 0, message : "Authentication succeeded."});
@@ -189,24 +185,12 @@ app.post("/api/queryaccount", (req, res) => {
 	}
 });
 app.get("/search", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.render("search");
 });
 app.get("/searchres", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
-	res.render("searchres", {titlematches : pages.filter(e => e.title.includes(req.query.q)), contentmatches : pages.filter(e => e.content.toLowerCase().includes(req.query.q.toLowerCase()))});
+	res.render("searchres", {titlematches : pages.filter(e => e.title.toLowerCase().includes(req.query.q.toLowerCase())), contentmatches : pages.filter(e => e.content.toLowerCase().includes(req.query.q.toLowerCase()))});
 });
 app.get("/page", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
@@ -215,10 +199,6 @@ app.get("/page", (req, res) => {
 	}
 });
 app.get("/edit", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
@@ -226,10 +206,6 @@ app.get("/edit", (req, res) => {
 	}
 });
 app.post("/edit", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (!pages.map(e => e.title).includes(req.query.name)) {
 		res.status(404).render("404", {page : req.url});
 	} else {
@@ -249,17 +225,9 @@ app.post("/edit", (req, res) => {
 	}
 });
 app.get("/newpage", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.render("newpage");
 });
 app.post("/newpage", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (pages.map(e => e.title).includes(req.body.title)) {
 		res.status(409).render("generalerror", {title : "409 Conflict", error : "Resource already created."});
 	} else {
@@ -279,10 +247,6 @@ app.post("/newpage", (req, res) => {
 	}
 });
 app.post("/comment", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (!users[users.map(e => e.username).indexOf(req.body.username)]) {
 		res.status(404).render("generalerror", {title : "404 Resource not found", error : "There is no account with the username '" + req.body.username + "'"});
 		return;
@@ -295,38 +259,41 @@ app.post("/comment", (req, res) => {
 		res.status(401).render("401");
 	}
 });
-app.get("/user", (req, res) => {	
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
+app.get("/user", (req, res) => {
 	if (!users[users.map(e => e.username).indexOf(req.query.name)]) {
 		res.status(404).render("generalerror", {title : "404 Resource not found", error : "The user '" + req.query.name + "' doesn't exist."});
 	} else {
 		res.render("user", {user : users[users.map(e => e.username).indexOf(req.query.name)]});
 	}
 });
-app.get("/admin", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
+app.get("/about", (req, res) => {
+	res.render("about", {content : about});
+});
+/*app.get("/admin", (req, res) => {
 	res.render("admin");
 });
 app.post("/admin", (req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	if (req.body.key == custom.user.rootuser.password) {
 		res.send(eval(req.body.script || ""));
 	}
+});*/
+app.get("/save", (req, res) => {
+	if (req.ip == "::1") {
+		save();
+		log("Loopback save", 1);
+	}
+	res.status(404).render("404", {page : req.url});
+});
+app.get("/upload", (req, res) => {
+	res.render("uploadfile", {uploads : uploads});
+});
+app.post("/upload", user_uploads.single("content"), (req, res) => {
+	if (req.file) {
+		uploads.push({kb : req.file.size / 1000, name : req.file.originalname, path : "/uploads/" + req.file.filename});
+	}
+	res.redirect("/upload");
 });
 app.use((req, res) => {
-	if (Object.keys(banned).includes(req.ip)) {
-		res.status(403).send(banned[req.ip]);
-		return;
-	}
 	res.status(404).render("404", {page : req.url});
 });
 

@@ -60,4 +60,4 @@ class lime:
 		repthresh : the reputation required to edit the page (must be lower than the creator's reputation)
 		"""
 		x = requests.post(url = self.url + "/newpage", data = {"username" : self.username, "password" : self.password, "title" : title, "repthresh" : repthresh})
-		print(x.status_code == 200)
+		return x.status_code == 200
