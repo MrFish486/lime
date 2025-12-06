@@ -42,7 +42,7 @@
 					<a class="link" href="<%= pages[i].location %>"><%= pages[i].title %></a><br>
 					<a>Reputation threshold : <%= pages[i].repthresh %></a><br>
 					<a>Last edit            : by '<%= (users[users.map(e => e.id).indexOf(pages[i].lastedit.userid)] || {username: "???"}).username %>' at <%= new Date(pages[i].lastedit.time).toLocaleString() %></a><br>
-					<a>Creator              : <%= (users[users.map(e => e.id).indexOf(pages[i].creatorid)] || {"username" : "???"}).username %></a><br>
+					<a>Creator              : '<%= (users[users.map(e => e.id).indexOf(pages[i].creatorid)] || {"username" : "???"}).username %>'</a><br>
 					<a>View(s)              : <%= pages[i].views || 0 %></a><br>
 					<a>Edit(s)              : <%= pages[i].edits || 0 %></a>
 				</div>
