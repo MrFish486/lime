@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime edit - <%= page.title %></title>
+		<link rel="stylesheet" href="css/page.css"></link>
+		<script src="/js/edit-addon-manager.js"></script>
+		<script src="/js/edit-addons/notab.js"></script>
+		<script src="/js/edit-addons/rant.js"></script>
+		<script src="/js/edit-EAM-runner.js"></script>
+	</head>
+	<body>
+		<ul class="navbar">
+			<li class="navbaritem"><a href="/">Home</a></li>
+			<li class="navbaritem"><a href="/api/rand">Random article</a></li>
+			<li class="navbaritem"><a href="/search">Search</a></li>
+			<li class="navbaritem"><a href="/register">Register</a></li>
+			<li class="navbaritem"><a href="/all">Lists</a></li>
+			<li class="navbaritem"><a href="/newpage">New page</a></li>
+			<li class="navbaritem"><a href="/acknowledgements">Acknowledgements</a></li>
+			<li class="navbaritem"><a href="/about">About server</a></li>
+			<li class="navbaritem"><a href="/upload">Upload</a></li>
+		</ul>
+		<div class="centered"v>
+			<h1>Edit Article</h1>
+			<a href="<%= page.location %>">View this page</a>
+			<hr></hr>
+			<h2>Addon scripts</h2>
+			<div id="addonarea">
+			</div>
+			<hr></hr>
+			<h2><%= page.title %></h2>
+			<form method="POST" action="<%= page.editlocation %>">
+				<textarea name="content"><%= page.content %></textarea><br>
+				<a>Username:</a><br><input class="searchbar" name="username" type="text"></input><br>
+				<a>Password:</a><br><input class="searchbar" name="password" type="password"></input><br><br>
+				<button class="searchbutton" type="submit">Publish</button>
+			</form>
+		</div>
+	</body>
+</html>

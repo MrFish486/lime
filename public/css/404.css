@@ -1,0 +1,40 @@
+* {
+	font-family: monospace;
+}
+body {
+	background-color: #ece7d5;
+}
+html, body, div.centerpopup {
+	height: 90%;
+}
+div.box {
+	display: block;
+	border: 2px solid black;
+	padding: 20px;
+}
+div.c {
+	text-align: center;
+}
+h1 {
+	font-size: 30px;
+	display: inline-block;
+}
+img.logo {
+	margin-right: 10px;
+	height: 100%;
+	display: inline-block;
+}
+a {
+	display: inline-block;
+}
+div.centerpopup {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+span.code {
+	background-color: #ff933e;
+	border-radius: 5px;
+	padding-left: 2px;
+	padding-right: 2px;
+}

@@ -1,0 +1,26 @@
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>/</loc>
+		<lastmod>2025-6-1</lastmod>
+	</url>
+	<url>
+		<loc>/register</loc>
+		<lastmod>2025-6-1</lastmod>
+	</url>
+	<url>
+		<loc>/all</loc>
+		<lastmod>2025-6-1</lastmod>
+	</url>
+	<url>
+		<loc>/acknowledgements</loc>
+		<lastmod>2025-6-1</lastmod>
+	</url>
+	<url>
+		<loc>/search</loc>
+		<lastmod>2025-6-1</lastmod>
+	</url>
+	<url>
+		<loc>/newpage</loc>
+		<lastmod>2025-6-1</lastmod>
+	</url>
+</urlset>

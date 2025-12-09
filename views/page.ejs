@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime - <%= page.title %></title>
+		<link rel="stylesheet" href="css/page.css"></link>
+	</head>
+	<body>
+		<ul class="navbar">
+			<li class="navbaritem"><a href="/">Home</a></li>
+			<li class="navbaritem"><a href="/api/rand">Random article</a></li>
+			<li class="navbaritem"><a href="/search">Search</a></li>
+			<li class="navbaritem"><a href="/register">Register</a></li>
+			<li class="navbaritem"><a href="/all">Lists</a></li>
+			<li class="navbaritem"><a href="/newpage">New page</a></li>
+			<li class="navbaritem"><a href="/acknowledgements">Acknowledgements</a></li>
+			<li class="navbaritem"><a href="/about">About server</a></li>
+			<li class="navbaritem"><a href="/upload">Upload</a></li>
+		</ul>
+		<div class="centered"v>
+			<h1>Article</h1>
+			<a href="<%= page.editlocation %>">Edit this page</a><br><br>
+			<a>You need to have at least <%= page.repthresh %> reputation to edit this page.</a><br><br>
+			<a>This page was last edited at <%= new Date(page.lastedit.time).toLocaleString() %> by '<a class="link" href="<%= (users[users.map(e => e.id).indexOf(page.lastedit.userid)] || {location : "/"}).location %>"><%= (users[users.map(e => e.id).indexOf(page.lastedit.userid)] || {username : "???"}).username %></a>'.</a><br><br>
+			<a>This page was created by '<a class="link" href="<%= (users[users.map(e => e.id).indexOf(page.creatorid)] || {location : "/"}).location %>"><%= (users[users.map(e => e.id).indexOf(page.creatorid)] || {username : "???"}).username %></a>'.</a><br><br>
+			<a>This page has <%= page.views %> view(s) and <%= page.edits %> edit(s)</a>
+			<hr></hr>
+			<h2><%= page.title %></h2>
+			<pre><% for (let i = 0; i < page.content.split('$img$').length; i ++ ) { %><% if ((i % 2) == 0) { %><%= page.content.split('$img$')[i] %><% } else { %><img src="<%= page.content.split('$img$')[i] %>" width="200px" height="200px"></img><% } %><% } %></pre>
+			<hr></hr>
+			<h2>Comments</h2>
+			<form method="POST" action="/comment?name=<%= page.title %>">
+				<a>Post a comment:</a><br><br>
+				<textarea name="content"></textarea><br>
+				<a>Username:</a><br><input class="searchbar" name="username" type="text"></input><br>
+				<a>Password:</a><br><input class="searchbar" name="password" type="password"></input><br><br>
+				<button class="searchbutton" type="submit">Post</button>
+			</form>
+			<% for (let i = 0; i < page.comments.length; i ++) { %>
+				<div class="area">
+					<a>(<a class="link" href="<%= users[users.map(e => e.id).indexOf(page.comments[i].userid)].location %>"><%= users[users.map(e => e.id).indexOf(page.comments[i].userid)].username %></a>)</a><br><br>
+					<a><%= page.comments[i].content %></a>
+				</div>
+			<% } %>
+		</div>
+	</body>
+</html>

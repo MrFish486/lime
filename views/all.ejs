@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Lime - Lists</title>
+		<link rel="stylesheet" href="/css/page.css"></link>
+		<link rel="stylesheet" href="/css/404.css"></link>
+	</head>
+	<body>
+		<ul class="navbar">
+			<li class="navbaritem"><a href="/">Home</a></li>
+			<li class="navbaritem"><a href="/api/rand">Random article</a></li>
+			<li class="navbaritem"><a href="/search">Search</a></li>
+			<li class="navbaritem"><a href="/register">Register</a></li>
+			<li class="navbaritems"><a href="/all">Lists</a></li>
+			<li class="navbaritem"><a href="/newpage">New page</a></li>
+			<li class="navbaritem"><a href="/acknowledgements">Acknowledgements</a></li>
+			<li class="navbaritem"><a href="/about">About server</a></li>
+			<li class="navbaritem"><a href="/upload">Upload</a></li>
+		</ul>
+		<div class="centered">
+			<h2>Users</h2>
+			<% for (let i = 0; i < users.length; i ++) { %>
+				<% if (users[i].special) { %>
+					<div class="areas">
+						<a>Username              : <%= users[i].username %></a><br>
+						<a>Reputation            : <%= users[i].reputation %></a><br>
+						<a>Account creation date : <%= new Date(users[i].accountcreationdate).toLocaleString() %></a><br>
+						<a href="<%= users[i].location %>" class="link">Visit page</a>
+					</div>
+				<% } else { %>
+					<div class="area">
+						<a>Username              : <%= users[i].username %></a><br>
+						<a>Reputation            : <%= users[i].reputation %></a><br>
+						<a>Account creation date : <%= new Date(users[i].accountcreationdate).toLocaleString() %></a><br>
+						<a href="<%= users[i].location %>" class="link">Visit page</a>
+					</div>
+				<% } %>
+			<% } %>
+			<hr>
+			<h2>Pages</h2>
+			<% for (let i = 0; i < pages.length; i ++) { %>
+				<div class="area">
+					<a class="link" href="<%= pages[i].location %>"><%= pages[i].title %></a><br>
+					<a>Reputation threshold : <%= pages[i].repthresh %></a><br>
+					<a>Last edit            : by '<%= (users[users.map(e => e.id).indexOf(pages[i].lastedit.userid)] || {username: "???"}).username %>' at <%= new Date(pages[i].lastedit.time).toLocaleString() %></a><br>
+					<a>Creator              : '<%= (users[users.map(e => e.id).indexOf(pages[i].creatorid)] || {"username" : "???"}).username %>'</a><br>
+					<a>View(s)              : <%= pages[i].views || 0 %></a><br>
+					<a>Edit(s)              : <%= pages[i].edits || 0 %></a>
+				</div>
+			<% } %>
+		</div>
+	</body>
+</html>
