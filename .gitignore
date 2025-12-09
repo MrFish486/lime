@@ -1,0 +1,9 @@
+node_modules
+
+*.swp
+
+data
+
+__pycache__
+
+venv
