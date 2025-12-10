@@ -25,7 +25,16 @@
 			<a>This page has <%= page.views %> view(s) and <%= page.edits %> edit(s)</a>
 			<hr></hr>
 			<h2><%= page.title %></h2>
-			<pre><% for (let i = 0; i < page.content.split('$img$').length; i ++ ) { %><% if ((i % 2) == 0) { %><%= page.content.split('$img$')[i] %><% } else { %><img src="<%= page.content.split('$img$')[i] %>" width="200px" height="200px"></img><% } %><% } %></pre>
+			<pre><% for (let i = 0; i < page.content.split('$img$').length; i ++ ) { %><% if ((i % 2) == 0) { %><%= page.content.split('$img$')[i] %><% } else { %><img src="<%= page.content.split('$img$')[i] %>" width="200px" height="200px" class="articleimg"></img><% } %><% } %></pre>
+			<hr></hr>
+			<h3>See also:</h3>
+			<% if (page.seealso.split("\n").length == 0) { %>
+				<a>(No links)</a>
+			<% } else { %>
+				<% for (let i = 0; i < page.seealso.split("\n").length; i ++) { %>
+					<a href="<%= page.seealso.split('\n')[i] %>"><%=page.seealso.split('\n')[i] %></a><br>
+				<% } %>
+			<% } %>
 			<hr></hr>
 			<h2>Comments</h2>
 			<form method="POST" action="/comment?name=<%= page.title %>">

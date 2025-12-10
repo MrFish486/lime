@@ -224,7 +224,7 @@ app.post("/edit", (req, res) => {
 			return;
 		}
 		if (users[users.map(e => e.username).indexOf(req.body.username)].password == req.body.password) {
-			if (!pages[pages.map(e => e.title).indexOf(req.query.name)].edit(users[users.map(e => e.username).indexOf(req.body.username)], req.body.content)) {
+			if (!pages[pages.map(e => e.title).indexOf(req.query.name)].edit(users[users.map(e => e.username).indexOf(req.body.username)], req.body.content, req.body.seealso)) {
 				res.status(403).render("generalerror", {error : "Edit did not get published. You likely do not have enough reputation to edit this article.", title : "403 Authorization error"});
 			} else {
 				res.redirect("/page?name=" + req.query.name);

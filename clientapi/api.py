@@ -43,14 +43,15 @@ class lime:
 		"""
 		x = requests.get(url = self.url + "/api/search?q=" + query, params = {})
 		return x.json()
-	def edit(self, pagename : str, content : str):
+	def edit(self, pagename : str, content : str, seealso : str):
 		"""
 		Edit an existing page
 
 		content  : the new content of the page
 		pagename : the name of the page to be edited
+		seealso  : the see also page of the article
 		"""
-		x = requests.post(url = self.url + "/edit?name=" + pagename, data = {"username" : self.username, "password" : self.password, "content" : content})
+		x = requests.post(url = self.url + "/edit?name=" + pagename, data = {"username" : self.username, "password" : self.password, "content" : content, "seealso" : seealso})
 		return x.text
 	def newpage(self, title : str, repthresh : int):
 		"""

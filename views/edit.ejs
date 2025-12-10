@@ -31,6 +31,9 @@
 			<h2><%= page.title %></h2>
 			<form method="POST" action="<%= page.editlocation %>">
 				<textarea name="content"><%= page.content %></textarea><br>
+				<hr></hr>
+				<h3>See also:</h3>
+				<textarea name="seealso"><%= page.seealso %></textarea><br>
 				<a>Username:</a><br><input class="searchbar" name="username" type="text"></input><br>
 				<a>Password:</a><br><input class="searchbar" name="password" type="password"></input><br><br>
 				<button class="searchbutton" type="submit">Publish</button>

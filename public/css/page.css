@@ -30,6 +30,7 @@ ul.navbar {
 }
 li.navbaritem {
 	float: right;
+	border-left: 2px solid #ece7d5;
 }
 li.navbaritem a {
 	text-align: center;
@@ -40,8 +41,12 @@ li.navbaritem a {
 li.navbaritem a:hover {
 	background-color: #ff933e;
 }
+/*li.navbaritem a:active {
+	background-color: #ff3d4a;
+}*/
 li.navbaritems {
 	float: right;
+	border-left: 2px solid #ece7d5;
 }
 li.navbaritems a {
 	text-align: center;
@@ -99,4 +104,7 @@ input[type=file]::file-selector-button {
 }
 img {
 	text-align: left;
+}
+img.articleimg {
+	margin: 2px;
 }
