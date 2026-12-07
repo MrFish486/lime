@@ -279,14 +279,23 @@ app.get("/user", (req, res) => {
 app.get("/about", (req, res) => {
 	res.render("about", {content : about});
 });
-/*app.get("/admin", (req, res) => {
-	res.render("admin");
+app.get("/admin", (req, res) => {
+	if (req.ip == "::1") {
+		res.render("admin");
+	} else {
+		res.status(404).render("404", {page : req.url});
+	}
 });
 app.post("/admin", (req, res) => {
-	if (req.body.key == custom.user.rootuser.password) {
-		res.send(eval(req.body.script || ""));
+	if (req.ip == "::1") {
+		res.render("admin");
+		if (req.body.key == custom.user.rootuser.password) {
+			res.send(eval(req.body.script || ""));
+		}
+	} else {
+		res.status(404).render("404", {page : req.url});
 	}
-});*/
+});
 app.get("/save", (req, res) => {
 	if (req.ip == "::1") {
 		save();
